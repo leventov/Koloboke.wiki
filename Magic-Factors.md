@@ -1,0 +1,13 @@
+## Grow Factor
+
+If array list or hash container has grow factor `gf`, it's expected memory footprint is `gf * log(gf) / (gf - 1)` (slots per element) and expected number of reinsertions during grows is `log(gf) / (gf - 1)^2` (reinsertions per element). In particular:
+
+Grow Factor | Memory Footprint | Reinsertions
+------------|------------------|-------------------------
+1.5         | 1.21             | 1.62
+2.0         | 1.38             | 0.69
+3.0         | 1.64             | 0.27
+
+For example, average effective load factor of hash containers with formal load factor 0.5 and default grow factor 2.0 is 0.5 / 1.38 = 0.36.
+
+Reinsertions into array list are very cheap (`Arrays.copyOf`), reinsertions into hash container are only aboout 30% cheaper than ordinary insertions.
