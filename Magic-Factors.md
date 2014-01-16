@@ -5,7 +5,7 @@ If array list or hash container has grow factor `gf`, it's expected memory footp
 Grow Factor | Memory Footprint | Reinsertions
 ------------|------------------|-------------------------
 1.5         | 1.21             | 2.43
-2.0         | 1.38             | 1.39
+2.0         | 1.38             | 1.38
 3.0         | 1.64             | 0.82
 
 For example, average effective load factor of hash containers with formal load factor 0.5 and default grow factor 2.0 is 0.5 / 1.38 = 0.36.
