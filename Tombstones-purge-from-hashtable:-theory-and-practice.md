@@ -74,5 +74,5 @@ In real practice, except insertions and removals there are many lookups, making 
 On the other hand, LRU cache keeps the oldest entry slot, making removals very cheap (in my benchmark there are ordinary removals).
 
 I failed to obtain optimal rehash loads considering a portion of simple lookups along with insertions and removals with any precision, because measurement results vary from run to run too much. Estimation by sight: `rl_consider_lookups = rl - 0.05 * (1 - l)`. With it, approximation of optimal rehash loads<br>
-for DHash is `rl = 0.49 + 0.866* l - 0.363 * l^2`,<br>
+for DHash is `rl = 0.49 + 0.866 * l - 0.363 * l^2`,<br>
 for QHash: `rl = 0.55 + 0.721 * l - 0.274 * l^2`.
