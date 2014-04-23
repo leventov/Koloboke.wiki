@@ -45,6 +45,11 @@ The 3rd and 4th columns contain really optimal effective loads to rehash at, for
 | **.9** | .99             | .995               | .985           | .985          |
 Apparently the proposed strategy leads to too often purges for low target loads (sparse hashtables) and too rare purges for high loads (dense hashtables).
 
+Approximation of the DHash optimal rehash loads right from the 3rd column of the table above:<br>
+`rl = 0.54 + 0.816 * l - 0.363 * l^2`<br>
+QHash, 4th column:<br>
+`rl = 0.6 + 0.671 * l - 0.274 * l^2`
+
 ### Explaination ###
 In hashtables, the cost of any query consists of constant _base cost_ and _additional cost_ multiplied by the number of probes over the first probe. I. e. if query take 3 probes, it's cost is _base cost_ plus 2 * _additional cost_. Of cause, base and additional cost are different for different types of queries (lookup, insertion, removal).
 
@@ -68,4 +73,6 @@ In real practice, except insertions and removals there are many lookups, making 
 
 On the other hand, LRU cache keeps the oldest entry slot, making removals very cheap (in my benchmark there are ordinary removals).
 
-_TODO: approximate values from the 3rd and 4th columns and get useful formula._
+I failed to obtain optimal rehash loads considering a portion of simple lookups along with insertions and removals with any precision, because measurement results vary from run to run too much. Estimation by sight: `rl_consider_lookups = rl - 0.05 * (1 - l)`. With it, approximation of optimal rehash loads<br>
+for DHash is `rl = 0.49 + 0.866* l - 0.363 * l^2`,<br>
+for QHash: `rl = 0.55 + 0.721 * l - 0.274 * l^2`.
