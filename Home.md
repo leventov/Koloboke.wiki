@@ -1,1 +1,1 @@
-Welcome to the Trove wiki!
+Welcome to the HFTC wiki!
