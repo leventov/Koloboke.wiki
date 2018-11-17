@@ -3,7 +3,7 @@ _Given:_ hashtable playing the role of fixed-sized LRU cache: on inserting a new
 _The problem:_ at what _effective_ table load we should rehash, depending on the target load of rehash?
 
 ## Theory ##
-All the following reasoning regards to _DHash_ model, on the other hand, [QHash](QHash) model is not very different.
+All the following reasoning regards to the _DHash_ model, however, the [QHash](QHash) model is not very different.
 
 Let<br>
 `c` - the hashtable's capacity<br>
