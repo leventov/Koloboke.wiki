@@ -51,7 +51,7 @@ QHash, 4th column:<br>
 `rl = 0.6 + 0.671 * l - 0.274 * l^2`
 
 ### Explaination ###
-In hashtables, the cost of any query consists of constant _base cost_ and _additional cost_ multiplied by the number of probes over the first probe. I. e. if query take 3 probes, it's cost is _base cost_ plus 2 * _additional cost_. Of cause, base and additional cost are different for different types of queries (lookup, insertion, removal).
+In hashtables, the cost of any query consists of constant _base cost_ and _additional cost_ multiplied by the number of probes over the first probe. I. e. if query take 3 probes, it's cost is _base cost_ plus 2 * _additional cost_. Of course, base and additional cost are different for different types of queries (lookup, insertion, removal).
 
 On low loads, most of queries take only one probe, on very high loads the average probe count per query raise up to 10-20 and more.
 
