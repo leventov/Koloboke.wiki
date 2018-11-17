@@ -1,6 +1,6 @@
 _Given:_ hashtable playing the role of fixed-sized LRU cache: on inserting a new entry the oldest one should be removed. [DHash](http://en.wikipedia.org/wiki/Double_hashing) and [QHash](QHash) leave so-called tombstones instead of removed entries (these slots are considered as free for insertion and as full for lookup queries and removals). The hashtable is getting more and more polluted: free slots are running out slowly. Insertion can displace a free slot (total free slots count decreases) or a tombstone (total free slots count doesn't change). _Effective load_ of the hashtable for lookup queries is `(capacity - free slots) / capacity`, not `size / capacity`, so queries become more and more expensive. At some point we should rehash the table to purge it from tombstones.
 
-_The problem:_ at which effective table load we should rehash, depending on target load of rehash?
+_The problem:_ at what _effective_ table load we should rehash, depending on the target load of rehash?
 
 ## Theory ##
 All the following reasoning regards to _DHash_ model, on the other hand, [QHash](QHash) model is not very different.
