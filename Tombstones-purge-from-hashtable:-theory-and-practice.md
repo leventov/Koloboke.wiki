@@ -53,15 +53,15 @@ QHash, 4th column:<br>
 ### Explaination ###
 In hashtables, the cost of any query consists of constant _base cost_ and _additional cost_ multiplied by the number of probes over the first probe. I. e. if a query requires 3 probes, it's cost is _base cost_ + 2 * _additional cost_. Of course, base and additional costs are different for different types of queries (lookup, insertion, removal).
 
-On low loads, most of queries take only one probe, on very high loads the average probe count per query raise up to 10-20 and more.
+On low loads, most of the queries require only one probe, on very high loads the average probe count per query raise up to 10-20 and more.
 
-During rehash, entries are reinserted into newly-created clean table, therefore even at high loads at least a half of the entries are reinserted at the base cost (reisertion took only one probe). But all ordinary queries (including insertions and removals) take many additional probes. While on low loads reqular queries and reinserions both take mostly one probe.
+During rehash, entries are reinserted into newly-created clean table, therefore even at high loads at least a half of the entries are reinserted at the base cost (reinsertion required only one probe). But all ordinary queries (including insertions and removals) require many additional probes. While on low loads regular queries and reinsertions both require mostly just one probe.
 
-That is why on high loads rehash (reinsertion of every entry) is _relatively cheaper_ than on low loads. But the proposed strategy don't know that ordinary query cost / reinsertion cost ratio changes depending on the target load.
+That is why on high loads rehash (reinsertion of every entry) is _relatively cheaper_ than on low loads. But the proposed strategy doesn't take into account that the regular query cost / reinsertion cost ratio depends on the target load.
 
 **Why DHash optimal rehash loads are lower than QHash??**<br>
-It definitely means that QHash reinsertions are relatively more expensive, than ordinary queries, than DHash reinsertions. But I don't understand why, I was expected the opposite, because
- * DHash base costs include two expensive integral divisions, while QHash - only one. Additional costs of the both algorithms don't include integral divisions and pretty similar. So DHash base costs are relatively more expensive, than additional costs, than QHash base costs.
+It definitely means that QHash reinsertions are relatively more expensive, than regular queries, than DHash reinsertions. But I don't understand why, I expected the opposite, because
+ * The first probe cost for DHash includes two expensive integral divisions, while for QHash - only one. Costs of additional probes for the both algorithms don't include integral divisions and should be similar. So the first probe cost for DHash is relatively more expensive, than the cost of additional probes, than for QHash.
  * QHash average probe counts are higher by 10-28% than DHash for typical loads.
 
 Therefore QHash reinsertions _should_ be relatively _cheaper_, than ordinary queries, than DHash reinsertions.
@@ -69,10 +69,10 @@ Therefore QHash reinsertions _should_ be relatively _cheaper_, than ordinary que
 _TODO: benchmark DHash vs. QHash purge exclusively._
 
 ## _Real_ practice ##
-In real practice, except insertions and removals there are many lookups, making rehash cost relatively less meaningful, therefore optimal effective loads to rehash at should be lower, than in the 3rd and 4th columns of the table above.
+In real practice, apart from insertions and removals there are many lookups, making rehash cost relatively less meaningful, therefore optimal effective loads to rehash at should be lower, than in the 3rd and 4th columns of the table above.
 
-On the other hand, LRU cache keeps the oldest entry slot, making removals very cheap (in my benchmark there are ordinary removals).
+On the other hand, an LRU cache with linked entries keeps track of the oldest entry slot, making removals very cheap (in my benchmark there are ordinary removals).
 
-I failed to obtain optimal rehash loads considering a portion of simple lookups along with insertions and removals with any precision, because measurement results vary from run to run too much. Estimation by sight: `rl_consider_lookups = rl - 0.05 * (1 - l)`. With it, approximation of optimal rehash loads<br>
+I failed to obtain optimal rehash loads considering a portion of simple lookups along with insertions and removals with any precision, because measurement results vary from run to run too much. Estimation: `rl_consider_lookups = rl - 0.05 * (1 - l)`. With it, approximation of optimal rehash loads<br>
 for DHash is `rl = 0.49 + 0.866 * l - 0.363 * l^2`,<br>
 for QHash: `rl = 0.55 + 0.721 * l - 0.274 * l^2`.
